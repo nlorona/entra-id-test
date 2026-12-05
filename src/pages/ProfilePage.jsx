@@ -1,6 +1,8 @@
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext.js'
 import ClaimsInspector from '../components/ClaimsInspector.jsx'
+import LeaderSection from '../components/LeaderSection.jsx'
+import { hasRole, ROLES } from '../auth/roles.js'
 
 const card =
   'rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900'
@@ -90,6 +92,8 @@ export default function ProfilePage() {
             />
           </dl>
         </section>
+
+        {hasRole(user.roles, ROLES.LEADER) && <LeaderSection />}
 
         <section className={card}>
           <h2 className="mb-4 text-lg font-semibold">Sesión y claims</h2>

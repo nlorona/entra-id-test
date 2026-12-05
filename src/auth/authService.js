@@ -24,7 +24,7 @@ export const DEMO_ACCOUNTS = [
     jobTitle: 'Administrador de plataforma',
     department: 'Tecnología',
     organization: ORGANIZATION,
-    roles: ['Admin', 'User'],
+    roles: ['leader'],
   },
   {
     id: '00000000-0000-0000-0000-000000000002',
@@ -33,7 +33,7 @@ export const DEMO_ACCOUNTS = [
     jobTitle: 'Analista de producto',
     department: 'Producto',
     organization: ORGANIZATION,
-    roles: ['User'],
+    roles: ['developer'],
   },
 ]
 
@@ -119,7 +119,7 @@ export async function signIn({ email, password }) {
       jobTitle: 'Colaborador',
       department: 'General',
       organization: ORGANIZATION,
-      roles: ['User'],
+      roles: ['developer'],
     }
   }
 
