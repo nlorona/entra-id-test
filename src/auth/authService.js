@@ -3,10 +3,18 @@
 
 const STORAGE_KEY = 'entra_id_test_session'
 const SESSION_TTL_SECONDS = 60 * 60
-const TENANT_ID = '11111111-2222-3333-4444-555555555555'
+const env = import.meta.env
+const TENANT_ID = env.VITE_AUTH_TENANT_ID
+const ORGANIZATION = env.VITE_AUTH_ORGANIZATION || 'Organización'
 export const PROVIDER = 'mock-local'
 
-export const DEMO_PASSWORD = 'Demo1234!'
+export const DEMO_PASSWORD = env.VITE_AUTH_DEMO_PASSWORD
+
+if (!TENANT_ID || !DEMO_PASSWORD) {
+  console.warn(
+    'Faltan variables de entorno (VITE_AUTH_TENANT_ID / VITE_AUTH_DEMO_PASSWORD). Copia .env.example a .env.',
+  )
+}
 
 export const DEMO_ACCOUNTS = [
   {
@@ -15,7 +23,7 @@ export const DEMO_ACCOUNTS = [
     email: 'admin@demo.local',
     jobTitle: 'Administrador de plataforma',
     department: 'Tecnología',
-    organization: 'Contoso Demo',
+    organization: ORGANIZATION,
     roles: ['Admin', 'User'],
   },
   {
@@ -24,7 +32,7 @@ export const DEMO_ACCOUNTS = [
     email: 'ana.garcia@demo.local',
     jobTitle: 'Analista de producto',
     department: 'Producto',
-    organization: 'Contoso Demo',
+    organization: ORGANIZATION,
     roles: ['User'],
   },
 ]
@@ -110,7 +118,7 @@ export async function signIn({ email, password }) {
       email: mail,
       jobTitle: 'Colaborador',
       department: 'General',
-      organization: 'Contoso Demo',
+      organization: ORGANIZATION,
       roles: ['User'],
     }
   }

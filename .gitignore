@@ -24,3 +24,8 @@ dist-ssr
 *.sw?
 
 .docs/
+
+# Environment variables (never commit real values)
+.env
+.env.*
+!.env.example
