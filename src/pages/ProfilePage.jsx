@@ -30,7 +30,7 @@ export default function ProfilePage() {
   const navigate = useNavigate()
 
   async function handleSignOut() {
-    await signOut()
+    await signOut() // con Entra ID redirige a Microsoft y vuelve a /login
     navigate('/login', { replace: true })
   }
 
@@ -78,7 +78,7 @@ export default function ProfilePage() {
           <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <Field label="Nombre" value={user.name} />
             <Field label="Correo" value={user.email} />
-            <Field label="Roles" value={user.roles.join(', ')} />
+            <Field label="Roles" value={(user.roles ?? []).join(', ') || '—'} />
             <Field label="Puesto" value={user.jobTitle} />
             <Field label="Departamento" value={user.department} />
             <Field label="Organización" value={user.organization} />
